@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation");
+        String query = "query=" + enc("https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/straitstimes/article?" + query))

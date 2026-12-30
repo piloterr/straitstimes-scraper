@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation")
+	params.Set("query", "https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/straitstimes/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

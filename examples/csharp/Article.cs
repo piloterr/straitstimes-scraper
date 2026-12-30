@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation");
+    "query=" + Uri.EscapeDataString("https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/straitstimes/article?" + query);
 var body = await response.Content.ReadAsStringAsync();

@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/straitstimes/search")
-uri.query = URI.encode_www_form('query' => 'https://www.straitstimes.com')
+uri.query = URI.encode_www_form('query' => 'cuba')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation',
+    'query' => 'https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/straitstimes/article?' . $params);

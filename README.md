@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="The Straits Times Scraper API by Piloterr – scrape The Straits Times data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=straitstimes-scraper"><img src="images/banner.png" alt="The Straits Times Scraper API by Piloterr – scrape The Straits Times data as JSON" width="100%"></a>
 </p>
 
 # The Straits Times Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=straitstimes-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr The Straits Times Scraper API** lets you extract public data from The Straits Times as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **The Straits Times Article API** — Read one The Straits Times story: headline, byline, timestamps, and paragraphs.
-- **The Straits Times Search API** — List The Straits Times stories from the front page, a section URL, or a keyword.
+- **The Straits Times Article API** — Get the headline, summary, byline, dates, section, image and text of a story from The Straits Times of Singapore, from its URL.
+- **The Straits Times Search API** — List stories from The Straits Times of Singapore: front page, a section URL or a headline filter, with titles, links and pictures.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [The Straits Times Article API](#the-straits-times-article-api) | `/v2/straitstimes/article` | 100 | Read one The Straits Times story |
-| [The Straits Times Search API](#the-straits-times-search-api) | `/v2/straitstimes/search` | 100 | List The Straits Times stories from the front page, a section URL, or a keyword. |
+| [The Straits Times Article API](#the-straits-times-article-api) | `/v2/straitstimes/article` | 100 | Get the headline, summary, byline, dates, section, image and text of a story from The Straits Times of Singapore, from its URL. |
+| [The Straits Times Search API](#the-straits-times-search-api) | `/v2/straitstimes/search` | 100 | List stories from The Straits Times of Singapore |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=straitstimes-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## The Straits Times Article API
 
-Read one The Straits Times story: headline, byline, timestamps, and paragraphs.
+Get the headline, summary, byline, dates, section, image and text of a story from The Straits Times of Singapore, from its URL.
 
 `GET | POST https://api.piloterr.com/v2/straitstimes/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one The Straits Times story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | The Straits Times article URL from search. |
+| `query` | string | ✅ | URL of a story on straitstimes.com, or its path. The url values returned by The Straits Times Search work as they are. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/straitstimes/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation",
+        "query": "https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge",
     },
     timeout=120,
 )
@@ -85,14 +85,16 @@ type TheStraitsTimesArticle = {
   url?: string;
   title?: string;
   authors?: string[];
+  section?: string;
   image_url?: string;
   paragraphs?: string[];
+  updated_at?: string;
   description?: string;
   published_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation",
+  "query": "https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/straitstimes/article?${params}`, {
@@ -113,7 +115,7 @@ POST https://api.piloterr.com/v2/straitstimes/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation"}
+{"query": "https://www.straitstimes.com/business/us-goods-trade-deficit-hits-a-record-on-ai-led-imports-surge"}
 ```
 </details>
 
@@ -123,18 +125,20 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation",
-  "title": "Singapore and Oman upgrade mutual diplomatic representation",
+  "url": "https://www.straitstimes.com/asia/se-asia/malaysias-king-moves-to-end-political-crisis-orders-status-quo-after-audience-with-anwar",
+  "title": "Malaysia’s king moves to end political crisis, orders status quo after audience with Anwar",
   "authors": [
     "example"
   ],
-  "image_url": "https://cassette.sphdigital.com.sg/image/straitstimes/1e67285862366d831d354e7434925b6d0ca238130057a804875a849c12cc6688",
+  "section": "Asia",
+  "image_url": "https://cassette.sphdigital.com.sg/image/straitstimes/b09c31a4470bd76f86d80397259f586863c9e7eed87148f12469472709e04e6b",
   "paragraphs": [
-    "Sign up now: Get ST's newsletters delivered to your inbox",
-    "President Tharman Shanmugaratnam (left) meeting Oman’s Sultan Haitham bin Tarik at the Al Alam Palace in Muscat on Dec 6."
+    "KUALA LUMPUR – Prime Minister Anwar Ibrahim has said that Parliament will not be dissolved until the end of term, following an audience w…",
+    "Their meeting at Istana Pasir Pelangi in Johor Bahru came after a week-long political crisis stemming from the Prime Minister’s move to o…"
   ],
-  "description": "Singapore will upgrade its representation in Oman to a resident ambassador, President Tharman Shanmugaratnam announced on Dec 6. Read mor…",
-  "published_at": "2026-12-06T18:14:23+08:00"
+  "updated_at": "2026-12-28T21:36:29+08:00",
+  "description": "Malaysia’s king backs status quo as Anwar says Parliament will not be dissolved until the end of term amid political crisis. Read more at…",
+  "published_at": "2026-12-28T17:15:00+08:00"
 }
 ```
 
@@ -142,17 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story that was read. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Names credited on the story. |
+| `section` | string | Section the story belongs to. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text in reading order, one string per block. |
+| `updated_at` | string | Date and time of the last update, ISO 8601. |
+| `description` | string | Summary published with the story. |
+| `published_at` | string | Publication date and time, ISO 8601. |
 
 ## The Straits Times Search API
 
-List The Straits Times stories from the front page, a section URL, or a keyword.
+List stories from The Straits Times of Singapore: front page, a section URL or a headline filter, with titles, links and pictures.
 
 `GET | POST https://api.piloterr.com/v2/straitstimes/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -160,8 +166,8 @@ List The Straits Times stories from the front page, a section URL, or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a The Straits Times URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Words matched against front page headlines, or the URL of a straitstimes.com page. Leave empty to list the front page. |
+| `page` | number | — | Page of the list, starting at 1, with 20 stories per page. |
 
 ### Python example
 
@@ -174,7 +180,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/straitstimes/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.straitstimes.com",
+        "query": "cuba",
     },
     timeout=120,
 )
@@ -203,7 +209,7 @@ type TheStraitsTimesSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.straitstimes.com",
+  "query": "cuba",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/straitstimes/search?${params}`, {
@@ -224,7 +230,7 @@ POST https://api.piloterr.com/v2/straitstimes/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.straitstimes.com"}
+{"query": "cuba"}
 ```
 </details>
 
@@ -236,9 +242,14 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.straitstimes.com/singapore/singapore-and-oman-upgrade-mutual-diplomatic-representation",
-      "title": "Singapore and Oman upgrade mutual diplomatic representation",
-      "image_url": "https://cassette.sphdigital.com.sg/image/straitstimes/1e67285862366d831d354e7434925b6d0ca238130057a804875a849c12cc6688"
+      "url": "https://www.straitstimes.com/world/united-states/strike-on-cuba-completely-successful-trump",
+      "title": "US launches long-threatened attack on Cuban military targets",
+      "image_url": "https://cassette.sphdigital.com.sg/image/straitstimes/b3d45dfe31234123cdd56177fbf4f4ae52ea08d33e6f750a1f1a82ab1535b6f6"
+    },
+    {
+      "url": "https://www.straitstimes.com/asia/se-asia/malaysias-king-moves-to-end-political-crisis-orders-status-quo-after-audience-with-anwar",
+      "title": "Malaysia’s king moves to end political crisis, orders status quo after audience with Anwar",
+      "image_url": "https://cassette.sphdigital.com.sg/image/straitstimes/a2548aad2513575a235fd16c15c64d57016679059922b29ad98a9e7fc0fbedb8"
     }
   ],
   "pagination": {
@@ -255,11 +266,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Cards of this page: title, url and, when shown, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (cards returned), total_results, total_pages and next. next is always null; ask for the following page with page. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -293,7 +304,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — The Straits Times plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — The Straits Times plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=straitstimes-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -309,11 +320,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/straitstimes/article` **100**, `/v2/straitstimes/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/straitstimes/article` **100**, `/v2/straitstimes/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=straitstimes-scraper) for plans.
 
 ### What data does the The Straits Times API return?
 
-Each endpoint returns structured JSON: **The Straits Times Article** — `url`, `title`, `authors`, `image_url`, `paragraphs`, `description`; **The Straits Times Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
+Each endpoint returns structured JSON: **The Straits Times Article** — `url`, `title`, `authors`, `section`, `image_url`, `paragraphs`; **The Straits Times Search** — `results[]`, `results[].url`, `results[].title`, `results[].image_url`, `pagination`, `pagination.next`.
 
 ### How do I paginate The Straits Times results?
 
@@ -352,20 +363,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=straitstimes-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=straitstimes-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=straitstimes-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=straitstimes-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>The Straits Times is a trademark of its respective owner. This repository is not affiliated with or endorsed by The Straits Times. Examples are released under the MIT license.</sub>
